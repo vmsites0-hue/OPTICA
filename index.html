@@ -6,57 +6,8 @@
     <title>Óptica San Fernando — Tu Visión, Nuestro Enfoque</title>
     <meta name="description" content="Óptica San Fernando: lentes recetados, gafas de sol premium, exámenes de la vista y contactología en Paraguay. Agenda tu consulta hoy.">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            50: '#f1f5f9',
-                            100: '#dbe4f0',
-                            200: '#bccfe3',
-                            300: '#9db8d6',
-                            400: '#7e9fca',
-                            500: '#6483b8',
-                            600: '#4d6da3',
-                            700: '#39548a',
-                            800: '#263d71',
-                            900: '#142d5e',
-                            950: '#0a1f33',
-                        },
-                        gold: {
-                            50: '#fffdf6',
-                            100: '#fefae4',
-                            200: '#fcf3c8',
-                            300: '#f9e9a0',
-                            400: '#f5d964',
-                            500: '#dfc03c',
-                            600: '#c79820',
-                            700: '#a87715',
-                            800: '#8b5810',
-                            900: '#6e460f',
-                        },
-                        warm: {
-                            50: '#faf9f7',
-                            100: '#f5f3f0',
-                            200: '#ece8e2',
-                            300: '#ddd6cb',
-                        }
-                    },
-                    fontFamily: {
-                        display: ['"Playfair Display"', 'Georgia', 'serif'],
-                        body: ['"Inter"', 'system-ui', 'sans-serif'],
-                    },
-                    lineHeight: {
-                        display: '1.15',
-                        snug: '1.35',
-                    },
-                }
-            }
-        }
-    </script>
+    <!-- CSS de Tailwind precompilado (reemplaza el CDN que compilaba en el navegador) -->
+    <link rel="stylesheet" href="css/styles.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,105 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        /* ========== CUSTOM STYLES ========== */
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            letter-spacing: -0.3px;
-        }
-
-        .font-display {
-            font-family: 'Playfair Display', Georgia, serif;
-            letter-spacing: -0.5px;
-            font-weight: 500;
-        }
-
-        /* Smooth reveal animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Gradient overlay for hero with subtle texture */
-        .hero-gradient {
-            background: linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%);
-            background-image:
-                linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%),
-                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
-        }
-        @media (min-width: 768px) {
-            .hero-gradient {
-                background: linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%);
-                background-image:
-                    linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%),
-                    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
-            }
-        }
-
-        /* Bottom shadow that blends hero into the next section */
-        .hero-bottom-shadow {
-            background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0.75) 55%, #ffffff 100%);
-        }
-
-        /* Subtle shimmer for premium feel */
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-        .shimmer {
-            background: linear-gradient(90deg, transparent, rgba(219,180,44,0.06), transparent);
-            background-size: 200% 100%;
-            animation: shimmer 4s ease-in-out infinite;
-        }
-
-        /* Nav blur */
-        .nav-blur {
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
-        }
-
-        /* Product card hover image zoom */
-        .product-img-wrapper {
-            overflow: hidden;
-        }
-        .product-img-wrapper img {
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .product-card:hover .product-img-wrapper img {
-            transform: scale(1.07);
-        }
-
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #faf9f7; }
-        ::-webkit-scrollbar-thumb { background: #a8b5c8; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #7a87a0; }
-
-        /* WhatsApp float button pulse */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.85); opacity: 1; }
-            100% { transform: scale(2.1); opacity: 0; }
-        }
-        .wa-pulse::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: #16a34a;
-            animation: pulse-ring 2.5s ease-out infinite;
-            z-index: -1;
-        }
-    </style>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 
 <body class="bg-warm-50 text-navy-900 antialiased">
@@ -225,7 +78,7 @@
     <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
         <!-- Background image (right side) -->
         <div class="absolute inset-0">
-            <img src="img/hero-model.png" alt="Modelo con lentes premium" class="w-full h-full object-cover object-center">
+            <img src="img/hero-model.webp" alt="Modelo con lentes premium" width="1024" height="1024" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center">
         </div>
 
         <!-- Gradient overlay (reduced opacity for image visibility) -->
@@ -398,7 +251,7 @@
                 <!-- Product 1 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-classic.png" alt="Modelo Milano" class="w-full h-full object-cover">
+                        <img src="img/product-classic.webp" alt="Modelo Milano" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -417,7 +270,7 @@
                 <!-- Product 2 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-aviator.png" alt="Modelo Aviator Gold" class="w-full h-full object-cover">
+                        <img src="img/product-aviator.webp" alt="Modelo Aviator Gold" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-gold-500 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Sol</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -436,7 +289,7 @@
                 <!-- Product 3 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-round.png" alt="Modelo Torino Round" class="w-full h-full object-cover">
+                        <img src="img/product-round.webp" alt="Modelo Torino Round" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -455,7 +308,7 @@
                 <!-- Product 4 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-cat-eye.png" alt="Modelo Venezia Cat-Eye" class="w-full h-full object-cover">
+                        <img src="img/product-cat-eye.webp" alt="Modelo Venezia Cat-Eye" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -474,7 +327,7 @@
                 <!-- Product 5 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-sport.png" alt="Modelo Nordic Titanium" class="w-full h-full object-cover">
+                        <img src="img/product-sport.webp" alt="Modelo Nordic Titanium" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -493,7 +346,7 @@
                 <!-- Product 6 -->
                 <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
                     <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
-                        <img src="img/product-wayfarer.png" alt="Modelo Wayfarer Noir" class="w-full h-full object-cover">
+                        <img src="img/product-wayfarer.webp" alt="Modelo Wayfarer Noir" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-3 py-1.5 bg-gold-500 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Sol</span>
                     </div>
                     <div class="p-5 sm:p-6 lg:p-7">
@@ -520,7 +373,7 @@
     <section class="relative py-16 md:py-24 lg:py-32 overflow-hidden">
         <!-- Background -->
         <div class="absolute inset-0">
-            <img src="img/catalog-overview.png" alt="Colección de lentes premium" class="w-full h-full object-cover">
+            <img src="img/catalog-overview.webp" alt="Colección de lentes premium" width="1024" height="1024" loading="lazy" decoding="async" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-navy-950/80"></div>
         </div>
 
@@ -1000,6 +853,7 @@
          Navegación, scroll reveal, y funcionalidades interactivas
          ============================================================ -->
     <script>
+      document.addEventListener('DOMContentLoaded', () => {
         // Initialize Lucide icons
         lucide.createIcons();
 
@@ -1026,15 +880,46 @@
             });
         });
 
-        // ---- Navbar background on scroll ----
+        // ---- Scroll handling (navbar shadow + active nav link) ----
+        // Un solo listener pasivo con rAF para evitar jank en móvil.
         const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-sm');
-            } else {
-                navbar.classList.remove('shadow-sm');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        let scrollTicking = false;
+        let navHasShadow = false;
+        let currentSection = '';
+
+        function onScrollFrame() {
+            const y = window.scrollY;
+
+            // Navbar shadow (solo togglear la clase cuando cambia de estado)
+            const shouldShadow = y > 50;
+            if (shouldShadow !== navHasShadow) {
+                navbar.classList.toggle('shadow-sm', shouldShadow);
+                navHasShadow = shouldShadow;
             }
-        });
+
+            // Active nav link highlight
+            let current = '';
+            for (let i = 0; i < sections.length; i++) {
+                if (y >= sections[i].offsetTop - 100) current = sections[i].id;
+            }
+            if (current !== currentSection) {
+                currentSection = current;
+                navLinks.forEach(link => {
+                    link.classList.toggle('text-navy-900', link.getAttribute('href') === `#${current}`);
+                });
+            }
+
+            scrollTicking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(onScrollFrame);
+            }
+        }, { passive: true });
 
         // ---- Scroll reveal animation ----
         const revealElements = document.querySelectorAll('.reveal');
@@ -1114,27 +999,6 @@
         const today = new Date().toISOString().split('T')[0];
         fechaInput.setAttribute('min', today);
 
-        // ---- Active nav link highlighting ----
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('nav a[href^="#"]');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('text-navy-900');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('text-navy-900');
-                }
-            });
-        });
-
         // ---- FAQ Accordion ----
         const faqToggles = document.querySelectorAll('.faq-toggle');
 
@@ -1169,6 +1033,7 @@
                 }
             });
         });
+      });
     </script>
 
 </body>

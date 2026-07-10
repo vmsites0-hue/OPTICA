@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== CUSTOM STYLES ========== */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.3px;
+}
+
+.font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.5px;
+    font-weight: 500;
+}
+
+/* Smooth reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gradient overlay for hero with subtle texture */
+.hero-gradient {
+    background: linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%);
+    background-image:
+        linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+}
+@media (min-width: 768px) {
+    .hero-gradient {
+        background: linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%);
+        background-image:
+            linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%),
+            repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+    }
+}
+
+/* Bottom shadow that blends hero into the next section */
+.hero-bottom-shadow {
+    background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0.75) 55%, #ffffff 100%);
+}
+
+/* Subtle shimmer for premium feel */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.shimmer {
+    background: linear-gradient(90deg, transparent, rgba(219,180,44,0.06), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+/* Nav blur */
+.nav-blur {
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+/* En móvil el backdrop-filter sobre la barra fija se recompone en cada
+   scroll y genera jank; lo aligeramos y hacemos el fondo más opaco. */
+@media (max-width: 767px) {
+    .nav-blur {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+    #navbar {
+        background-color: rgba(250, 249, 247, 0.9);
+    }
+}
+
+/* Product card hover image zoom */
+.product-img-wrapper {
+    overflow: hidden;
+}
+.product-img-wrapper img {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.07);
+}
+
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #faf9f7; }
+::-webkit-scrollbar-thumb { background: #a8b5c8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7a87a0; }
+
+/* WhatsApp float button pulse */
+@keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 1; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+.wa-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #16a34a;
+    animation: pulse-ring 2.5s ease-out infinite;
+    z-index: -1;
+}
+
+/* La barra fija se pinta en su propia capa: reduce el repintado al hacer scroll */
+#navbar {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Respeta a quienes prefieren menos movimiento y desactiva las
+   animaciones infinitas (mejora batería y fluidez en móviles modestos) */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
