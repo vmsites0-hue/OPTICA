@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica San Fernando — Tu Visión, Nuestro Enfoque</title>
+    <meta name="description" content="Óptica San Fernando: lentes recetados, gafas de sol premium, exámenes de la vista y contactología en Paraguay. Agenda tu consulta hoy.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f1f5f9',
+                            100: '#dbe4f0',
+                            200: '#bccfe3',
+                            300: '#9db8d6',
+                            400: '#7e9fca',
+                            500: '#6483b8',
+                            600: '#4d6da3',
+                            700: '#39548a',
+                            800: '#263d71',
+                            900: '#142d5e',
+                            950: '#0a1f33',
+                        },
+                        gold: {
+                            50: '#fffdf6',
+                            100: '#fefae4',
+                            200: '#fcf3c8',
+                            300: '#f9e9a0',
+                            400: '#f5d964',
+                            500: '#dfc03c',
+                            600: '#c79820',
+                            700: '#a87715',
+                            800: '#8b5810',
+                            900: '#6e460f',
+                        },
+                        warm: {
+                            50: '#faf9f7',
+                            100: '#f5f3f0',
+                            200: '#ece8e2',
+                            300: '#ddd6cb',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    lineHeight: {
+                        display: '1.15',
+                        snug: '1.35',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ========== CUSTOM STYLES ========== */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.3px;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+            letter-spacing: -0.5px;
+            font-weight: 500;
+        }
+
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient overlay for hero with subtle texture */
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%);
+            background-image:
+                linear-gradient(to bottom, rgba(250,249,247,0.98) 0%, rgba(250,249,247,0.92) 50%, rgba(250,249,247,0.75) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+        }
+        @media (min-width: 768px) {
+            .hero-gradient {
+                background: linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%);
+                background-image:
+                    linear-gradient(135deg, rgba(250,249,247,0.94) 0%, rgba(250,249,247,0.78) 35%, rgba(250,249,247,0.42) 65%, rgba(250,249,247,0.08) 100%),
+                    repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+            }
+        }
+
+        /* Bottom shadow that blends hero into the next section */
+        .hero-bottom-shadow {
+            background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0.75) 55%, #ffffff 100%);
+        }
+
+        /* Subtle shimmer for premium feel */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(219,180,44,0.06), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        /* Nav blur */
+        .nav-blur {
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+        }
+
+        /* Product card hover image zoom */
+        .product-img-wrapper {
+            overflow: hidden;
+        }
+        .product-img-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.07);
+        }
+
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf9f7; }
+        ::-webkit-scrollbar-thumb { background: #a8b5c8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7a87a0; }
+
+        /* WhatsApp float button pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 1; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #16a34a;
+            animation: pulse-ring 2.5s ease-out infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body class="bg-warm-50 text-navy-900 antialiased">
+
+    <!-- ============================================================
+         NAVIGATION BAR
+         ============================================================ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-warm-50/80 border-b border-warm-200/50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-full bg-navy-900 flex items-center justify-center transition-all duration-300 group-hover:bg-gold-600">
+                        <i data-lucide="eye" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="text-lg font-display font-semibold tracking-tight text-navy-900">Óptica</span>
+                        <span class="block text-[10px] font-medium tracking-[0.25em] uppercase text-navy-500">San Fernando</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors duration-300">Inicio</a>
+                    <a href="#servicios" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors duration-300">Servicios</a>
+                    <a href="#catalogo" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors duration-300">Catálogo</a>
+                    <a href="#contacto" class="text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors duration-300">Contacto</a>
+                    <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 bg-navy-900 text-white text-sm font-medium rounded-full hover:bg-navy-800 transition-all duration-300 hover:shadow-lg hover:shadow-navy-900/20">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        Agendar Cita
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-toggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-warm-100 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5 text-navy-800" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-warm-50/95 nav-blur border-t border-warm-200/50 max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#inicio" class="block text-base font-medium text-navy-700 hover:text-navy-900 transition-colors py-2 mobile-link">Inicio</a>
+                <a href="#servicios" class="block text-base font-medium text-navy-700 hover:text-navy-900 transition-colors py-2 mobile-link">Servicios</a>
+                <a href="#catalogo" class="block text-base font-medium text-navy-700 hover:text-navy-900 transition-colors py-2 mobile-link">Catálogo</a>
+                <a href="#contacto" class="block text-base font-medium text-navy-700 hover:text-navy-900 transition-colors py-2 mobile-link">Contacto</a>
+                <a href="#contacto" class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-navy-900 text-white text-sm font-medium rounded-full hover:bg-navy-800 transition-all duration-300 mt-2">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    Agendar Cita
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO SECTION
+         Layout asimétrico con texto a la izquierda e imagen editorial
+         ============================================================ -->
+    <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background image (right side) -->
+        <div class="absolute inset-0">
+            <img src="img/hero-model.png" alt="Modelo con lentes premium" class="w-full h-full object-cover object-center">
+        </div>
+
+        <!-- Gradient overlay (reduced opacity for image visibility) -->
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <!-- Bottom shadow: blends hero into white services section -->
+        <div class="absolute bottom-0 left-0 right-0 h-40 hero-bottom-shadow z-[5]"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16">
+            <div class="max-w-xl lg:max-w-2xl">
+                <!-- Tagline -->
+                <div class="reveal inline-flex items-center gap-2.5 px-4 py-2.5 bg-white/70 backdrop-blur-sm rounded-full border border-warm-200/80 mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-wider uppercase text-navy-600">Salud Visual & Estilo Premium</span>
+                </div>
+
+                <!-- Heading -->
+                <h1 class="reveal font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.12] tracking-[-1px] text-navy-950 mb-8">
+                    Tu visión,<br>
+                    nuestro <span class="italic text-navy-600">enfoque.</span><br>
+                    <span class="text-gold-500">Estilo</span> perfecto.
+                </h1>
+
+                <!-- Subheading -->
+                <p class="reveal text-base sm:text-lg text-navy-500 leading-[1.7] max-w-md mb-12">
+                    Combinamos tecnología óptica de vanguardia con diseño de alta gama para que veas el mundo con claridad y estilo.
+                </p>
+
+                <!-- CTAs -->
+                <div class="reveal flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-navy-900 text-white font-medium text-sm rounded-full hover:bg-navy-800 transition-all duration-300 hover:shadow-lg hover:shadow-navy-900/20 hover:-translate-y-0.5 group">
+                        <i data-lucide="calendar-check" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
+                        Agendar Examen Visual
+                    </a>
+                    <a href="#catalogo" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/70 backdrop-blur-sm text-navy-900 font-medium text-sm rounded-full border border-navy-200/50 hover:bg-white hover:border-navy-300/50 transition-all duration-300 hover:-translate-y-0.5 group">
+                        Ver Catálogo
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Trust badges -->
+                <div class="reveal mt-14 flex flex-wrap items-center gap-8 text-navy-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-gold-600"></i>
+                        <span class="text-xs font-medium uppercase tracking-wider">Garantía Óptica</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-gold-600"></i>
+                        <span class="text-xs font-medium uppercase tracking-wider">Marcas Premium</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 text-gold-600"></i>
+                        <span class="text-xs font-medium uppercase tracking-wider">+15 Años</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-navy-400">
+            <span class="text-[10px] uppercase tracking-[0.2em] font-medium">Descubre</span>
+            <div class="w-5 h-8 rounded-full border-2 border-navy-300 flex justify-center pt-1.5">
+                <div class="w-1 h-2 bg-navy-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICIOS SECTION
+         Grid de tarjetas minimalistas con iconos e interacciones sutiles
+         ============================================================ -->
+    <section id="servicios" class="py-16 md:py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="reveal max-w-2xl mb-16 lg:mb-24">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-5 block">Nuestros Servicios</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-[-0.5px] text-navy-950 mb-6">
+                    Cuidado visual<br>
+                    <span class="italic text-navy-600">integral y personalizado</span>
+                </h2>
+                <p class="text-navy-500 text-base lg:text-lg leading-[1.65]">
+                    Ofrecemos soluciones completas para tu salud visual con tecnología de última generación y atención profesional dedicada.
+                </p>
+            </div>
+
+            <!-- Services grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+
+                <!-- Service 1: Consulta Optométrica -->
+                <a href="https://wa.me/595981000000?text=Hola%2C%20quisiera%20agendar%20una%20Consulta%20Optom%C3%A9trica." target="_blank" rel="noopener" class="service-card reveal group flex flex-col h-full p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-warm-50/40 hover:bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:scale-105 transition-all duration-300">
+                        <i data-lucide="scan-eye" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Consulta Optométrica</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Examen de la vista completo con equipos de última generación para determinar tu graduación exacta.</p>
+                    <div class="mt-auto pt-6 flex items-center gap-2 text-sm font-medium text-navy-400 group-hover:text-gold-600 transition-colors duration-300">
+                        <span>Consultar</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+                <!-- Service 2: Lentes de Receta -->
+                <a href="https://wa.me/595981000000?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Lentes%20Graduados." target="_blank" rel="noopener" class="service-card reveal group flex flex-col h-full p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-warm-50/40 hover:bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:scale-105 transition-all duration-300">
+                        <i data-lucide="glasses" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Lentes Graduados</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Lentes monofocales, bifocales y progresivos con tratamientos antirreflejos y filtro de luz azul.</p>
+                    <div class="mt-auto pt-6 flex items-center gap-2 text-sm font-medium text-navy-400 group-hover:text-gold-600 transition-colors duration-300">
+                        <span>Consultar</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+                <!-- Service 3: Gafas de Sol -->
+                <a href="https://wa.me/595981000000?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Gafas%20de%20Sol." target="_blank" rel="noopener" class="service-card reveal group flex flex-col h-full p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-warm-50/40 hover:bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:scale-105 transition-all duration-300">
+                        <i data-lucide="sun" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Gafas de Sol</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Colección curada de gafas de sol de alta gama con protección UV 400 y diseño de tendencia.</p>
+                    <div class="mt-auto pt-6 flex items-center gap-2 text-sm font-medium text-navy-400 group-hover:text-gold-600 transition-colors duration-300">
+                        <span>Consultar</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+                <!-- Service 4: Contactología -->
+                <a href="https://wa.me/595981000000?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Contactolog%C3%ADa." target="_blank" rel="noopener" class="service-card reveal group flex flex-col h-full p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-warm-50/40 hover:bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 group-hover:scale-105 transition-all duration-300">
+                        <i data-lucide="circle-dot" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Contactología</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Adaptación profesional de lentes de contacto blandos, rígidos y especiales para cada necesidad.</p>
+                    <div class="mt-auto pt-6 flex items-center gap-2 text-sm font-medium text-navy-400 group-hover:text-gold-600 transition-colors duration-300">
+                        <span>Consultar</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CATÁLOGO / PRODUCTOS DESTACADOS
+         Grid editorial de productos con hover premium
+         ============================================================ -->
+    <section id="catalogo" class="py-16 md:py-24 lg:py-32 bg-warm-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8 mb-16 lg:mb-24">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-5 block">Colección Destacada</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-[-0.5px] text-navy-950">
+                        Armazones que<br>
+                        <span class="italic text-navy-600">definen tu estilo</span>
+                    </h2>
+                </div>
+                <a href="#catalogo" class="inline-flex items-center gap-2 text-sm font-medium text-navy-700 hover:text-gold-700 transition-colors group">
+                    Ver colección completa
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            <!-- Products grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Product 1 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-classic.png" alt="Modelo Milano" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Milano Classic</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Acetato Negro · Receta</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 450.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-aviator.png" alt="Modelo Aviator Gold" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-gold-500 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Sol</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Aviator Gold</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Metal Dorado · Sol</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 680.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-round.png" alt="Modelo Torino Round" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Torino Round</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Carey Tortoiseshell · Receta</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 520.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-cat-eye.png" alt="Modelo Venezia Cat-Eye" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Venezia Cat-Eye</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Acetato Cristal · Receta</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 490.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-sport.png" alt="Modelo Nordic Titanium" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-navy-900 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Receta</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Nordic Titanium</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Titanio Gris Azulado · Receta</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 750.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card reveal group bg-white rounded-2xl overflow-hidden border border-warm-200/70 hover:border-navy-200/50 hover:shadow-lg hover:shadow-navy-900/8 transition-all duration-500">
+                    <div class="product-img-wrapper relative aspect-[4/3] bg-warm-50">
+                        <img src="img/product-wayfarer.png" alt="Modelo Wayfarer Noir" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 px-3 py-1.5 bg-gold-500 text-white text-[10px] font-medium uppercase tracking-wider rounded-full">Sol</span>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-7">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-base font-medium text-navy-900">Wayfarer Noir</h3>
+                            <i data-lucide="heart" class="w-4 h-4 text-navy-300 group-hover:text-gold-400 transition-colors cursor-pointer"></i>
+                        </div>
+                        <p class="text-xs text-navy-400 mb-5 tracking-wide">Acetato Mate Negro · Sol</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-navy-800">Gs. 580.000</span>
+                            <a href="#contacto" class="text-xs font-medium text-gold-600 hover:text-gold-700 transition-colors">Consultar →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         BANNER INTERMEDIO / CALL TO ACTION
+         Sección visual de transición con imagen editorial
+         ============================================================ -->
+    <section class="relative py-16 md:py-24 lg:py-32 overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <img src="img/catalog-overview.png" alt="Colección de lentes premium" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-navy-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400 mb-6 block">Experiencia Premium</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-6">
+                    Cada par de lentes es una<br>
+                    <span class="italic text-gold-400">declaración de estilo</span>
+                </h2>
+                <p class="text-navy-200 text-base lg:text-lg leading-relaxed max-w-xl mx-auto mb-10">
+                    Trabajamos con las mejores marcas y materiales del mundo para ofrecerte lentes que combinan tecnología óptica con diseño excepcional.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold-500 text-navy-950 font-semibold rounded-full hover:bg-gold-400 transition-all duration-300 hover:shadow-xl hover:shadow-gold-500/25 hover:-translate-y-0.5">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        Agendar Consulta Gratis
+                    </a>
+                    <a href="https://wa.me/595981000000" target="_blank" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-medium rounded-full border border-white/20 hover:bg-white/20 transition-all duration-300 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Escribinos por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CÓMO FUNCIONA / PROCESO
+         Pasos claros del proceso + respaldo de cifras de confianza
+         ============================================================ -->
+    <section id="proceso" class="py-16 md:py-24 lg:py-32 bg-warm-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="reveal text-center max-w-2xl mx-auto mb-16 lg:mb-20">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-5 block">Cómo Funciona</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-[-0.5px] text-navy-950 mb-6">
+                    De la consulta a tus<br>
+                    <span class="italic text-navy-600">lentes nuevos, en 4 pasos</span>
+                </h2>
+                <p class="text-navy-500 text-base lg:text-lg leading-[1.65]">
+                    Un proceso simple y guiado por profesionales, pensado para que encuentres tu lente ideal sin vueltas.
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-16 lg:mb-20">
+
+                <!-- Step 1 -->
+                <div class="reveal group relative p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <span class="absolute top-6 right-7 font-display text-4xl font-semibold text-warm-200 group-hover:text-gold-200 transition-colors duration-300">01</span>
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="calendar-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Agendá tu Cita</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Reservá tu turno online o por WhatsApp en el horario que más te convenga.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal group relative p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <span class="absolute top-6 right-7 font-display text-4xl font-semibold text-warm-200 group-hover:text-gold-200 transition-colors duration-300">02</span>
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="scan-eye" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Examen Visual</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Evaluamos tu visión con equipos de última generación y un diagnóstico preciso.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal group relative p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <span class="absolute top-6 right-7 font-display text-4xl font-semibold text-warm-200 group-hover:text-gold-200 transition-colors duration-300">03</span>
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="glasses" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Elegí tu Estilo</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">Nuestros asesores te ayudan a encontrar la montura ideal para tu rostro.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="reveal group relative p-6 sm:p-7 lg:p-8 rounded-2xl border border-warm-200/70 bg-white hover:border-navy-100 hover:shadow-lg hover:shadow-navy-900/6 transition-all duration-500">
+                    <span class="absolute top-6 right-7 font-display text-4xl font-semibold text-warm-200 group-hover:text-gold-200 transition-colors duration-300">04</span>
+                    <div class="w-14 h-14 rounded-2xl bg-navy-900 flex items-center justify-center mb-6 group-hover:bg-gold-500 transition-colors duration-300">
+                        <i data-lucide="package-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-medium text-navy-900 mb-3">Retirá tus Lentes</h3>
+                    <p class="text-sm text-navy-500 leading-[1.65]">En pocos días tenés tus lentes listos, con garantía y ajuste incluido.</p>
+                </div>
+
+            </div>
+
+            <!-- Trust stats -->
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-4 sm:p-6 lg:p-7 bg-white rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                    <span class="block font-display text-3xl lg:text-4xl font-semibold text-navy-900">+5.000</span>
+                    <span class="text-sm text-navy-500 mt-2 block">Pacientes Atendidos</span>
+                </div>
+                <div class="text-center p-4 sm:p-6 lg:p-7 bg-white rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                    <span class="block font-display text-3xl lg:text-4xl font-semibold text-navy-900">15+</span>
+                    <span class="text-sm text-navy-500 mt-2 block">Años de Experiencia</span>
+                </div>
+                <div class="text-center p-4 sm:p-6 lg:p-7 bg-white rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                    <span class="block font-display text-3xl lg:text-4xl font-semibold text-gold-500">4.9</span>
+                    <span class="text-sm text-navy-500 mt-2 block">Calificación Promedio</span>
+                </div>
+                <div class="text-center p-4 sm:p-6 lg:p-7 bg-white rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                    <span class="block font-display text-3xl lg:text-4xl font-semibold text-navy-900">+200</span>
+                    <span class="text-sm text-navy-500 mt-2 block">Reseñas en Google</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PREGUNTAS FRECUENTES (FAQ)
+         Sección acordeón para resolver dudas comunes
+         ============================================================ -->
+    <section id="faq" class="py-16 md:py-24 lg:py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="reveal text-center max-w-2xl mx-auto mb-16 lg:mb-24">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-5 block">Preguntas Frecuentes</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-[-0.5px] text-navy-950 mb-6">
+                    ¿Tenés alguna<br>
+                    <span class="italic text-navy-600">duda?</span>
+                </h2>
+                <p class="text-navy-500 text-base lg:text-lg leading-[1.65]">
+                    Respondemos las consultas más comunes sobre nuestros servicios y productos.
+                </p>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="space-y-4">
+
+                <!-- FAQ 1 -->
+                <div class="reveal faq-item bg-warm-50/60 rounded-2xl border border-warm-200/70 overflow-hidden transition-all duration-300 hover:border-navy-200/50">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-medium text-navy-900 pr-4">¿Cada cuánto debo hacerme un examen de la vista?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-[1.7]">Se recomienda realizar un examen visual completo al menos <strong class="text-navy-700">una vez al año</strong>. En el caso de niños, personas con diabetes o mayores de 40 años, la frecuencia puede ser cada 6 meses. Un control preventivo permite detectar a tiempo condiciones como glaucoma, cataratas o cambios en la graduación.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="reveal faq-item bg-warm-50 rounded-2xl border border-warm-200 overflow-hidden transition-all duration-300 hover:border-navy-200">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-semibold text-navy-900 pr-4">¿Qué tipos de lentes ofrecen?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-600 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-relaxed">Ofrecemos una amplia variedad: <strong class="text-navy-700">lentes monofocales, bifocales y progresivos</strong> con tratamientos antirreflejos, filtro de luz azul, fotocromáticos y polarizados. También disponemos de lentes de contacto blandos, rígidos y especiales para astigmatismo y presbicia. Trabajamos con las mejores marcas and materiales del mercado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="reveal faq-item bg-warm-50 rounded-2xl border border-warm-200 overflow-hidden transition-all duration-300 hover:border-navy-200">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-semibold text-navy-900 pr-4">¿Necesito receta para comprar lentes?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-600 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-relaxed">Para lentes graduados, sí necesitás una receta actualizada (no mayor a 1 año). Si no tenés una, <strong class="text-navy-700">podemos realizarte el examen de la vista en nuestra óptica</strong> y obtener tu receta al instante. Para gafas de sol sin graduación, no necesitás receta.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="reveal faq-item bg-warm-50 rounded-2xl border border-warm-200 overflow-hidden transition-all duration-300 hover:border-navy-200">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-semibold text-navy-900 pr-4">¿Cuánto tiempo tardan en entregar mis lentes?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-600 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-relaxed">El tiempo de entrega depende del tipo de lente. Los <strong class="text-navy-700">lentes monofocales se entregan en 3 a 5 días hábiles</strong>, mientras que los lentes progresivos o con tratamientos especiales pueden demorar de 7 a 10 días hábiles. Te mantenemos informado durante todo el proceso.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="reveal faq-item bg-warm-50 rounded-2xl border border-warm-200 overflow-hidden transition-all duration-300 hover:border-navy-200">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-semibold text-navy-900 pr-4">¿Aceptan seguro médico o tarjetas de crédito?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-600 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-relaxed">Sí, aceptamos <strong class="text-navy-700">todas las tarjetas de crédito y débito</strong> (Visa, Mastercard, etc.) con opción de pago en cuotas. También trabajamos con los principales seguros médicos del país. Consultanos por WhatsApp para verificar la cobertura de tu seguro específico.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="reveal faq-item bg-warm-50 rounded-2xl border border-warm-200 overflow-hidden transition-all duration-300 hover:border-navy-200">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 lg:p-7 text-left cursor-pointer group" aria-expanded="false">
+                        <span class="font-display text-base lg:text-lg font-semibold text-navy-900 pr-4">¿Qué garantía tienen los lentes y armazones?</span>
+                        <div class="w-8 h-8 rounded-full bg-navy-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-600 transition-colors duration-300">
+                            <i data-lucide="plus" class="w-4 h-4 text-white faq-icon transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="px-5 sm:px-6 lg:px-8 pb-5 sm:pb-6 lg:pb-7">
+                            <p class="text-sm text-navy-500 leading-relaxed">Todos nuestros productos cuentan con <strong class="text-navy-700">garantía de 12 meses</strong> contra defectos de fabricación. Los lentes tienen garantía de adaptación de 30 días: si no te sentís cómodo/a con la graduación, te realizamos un nuevo examen y ajustamos sin costo adicional.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CTA after FAQ -->
+            <div class="reveal mt-12 text-center">
+                <p class="text-sm text-navy-500 mb-4">¿Tenés otra consulta que no aparece aquí?</p>
+                <a href="https://wa.me/595981000000?text=Hola%2C%20tengo%20una%20consulta" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-navy-900 text-white text-sm font-medium rounded-full hover:bg-navy-800 transition-all duration-300 hover:shadow-lg hover:shadow-navy-900/20">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Preguntanos por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACTO / UBICACIÓN / CITAS
+         Formulario de citas + información de la tienda
+         ============================================================ -->
+    <section id="contacto" class="py-16 md:py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="reveal text-center max-w-2xl mx-auto mb-16 lg:mb-24">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-5 block">Contacto</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.15] tracking-[-0.5px] text-navy-950 mb-6">
+                    Agendá tu consulta<br>
+                    <span class="italic text-navy-600">hoy mismo</span>
+                </h2>
+                <p class="text-navy-500 text-base lg:text-lg leading-[1.65]">
+                    Reservá tu cita para un examen visual completo o visitanos en nuestra tienda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+
+                <!-- Formulario (3 columnas) -->
+                <div class="lg:col-span-3 reveal">
+                    <form id="appointment-form" class="bg-warm-50/60 rounded-3xl p-5 sm:p-8 lg:p-10 border border-warm-200/70">
+                        <h3 class="font-display text-2xl font-medium text-navy-900 mb-2">Agendar Consulta</h3>
+                        <p class="text-sm text-navy-400 mb-8 leading-relaxed">Completá el formulario y nos pondremos en contacto para confirmar tu cita.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Nombre -->
+                            <div class="sm:col-span-2">
+                                <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-navy-600 mb-2">Nombre completo</label>
+                                <input type="text" id="nombre" name="nombre" required placeholder="Ej: María González"
+                                    class="w-full px-4 py-3.5 bg-white border border-warm-200 rounded-xl text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-400 transition-all duration-300">
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-navy-600 mb-2">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" required placeholder="0981 000 000"
+                                    class="w-full px-4 py-3.5 bg-white border border-warm-200 rounded-xl text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-400 transition-all duration-300">
+                            </div>
+
+                            <!-- Tipo de Servicio -->
+                            <div>
+                                <label for="servicio" class="block text-xs font-semibold uppercase tracking-wider text-navy-600 mb-2">Tipo de servicio</label>
+                                <select id="servicio" name="servicio" required
+                                    class="w-full px-4 py-3.5 bg-white border border-warm-200 rounded-xl text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-400 transition-all duration-300 appearance-none cursor-pointer"
+                                    style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23829ab1%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22></polyline></svg>'); background-repeat: no-repeat; background-position: right 16px center;">
+                                    <option value="" disabled selected>Seleccionar...</option>
+                                    <option value="examen">Examen de la Vista</option>
+                                    <option value="receta">Lentes Graduados</option>
+                                    <option value="sol">Gafas de Sol</option>
+                                    <option value="contacto">Lentes de Contacto</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <!-- Fecha preferida -->
+                            <div class="sm:col-span-2">
+                                <label for="fecha" class="block text-xs font-semibold uppercase tracking-wider text-navy-600 mb-2">Fecha preferida</label>
+                                <input type="date" id="fecha" name="fecha" required
+                                    class="w-full px-4 py-3.5 bg-white border border-warm-200 rounded-xl text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-400 transition-all duration-300 cursor-pointer">
+                            </div>
+
+                            <!-- Mensaje opcional -->
+                            <div class="sm:col-span-2">
+                                <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-navy-600 mb-2">Mensaje <span class="text-navy-300 normal-case">(opcional)</span></label>
+                                <textarea id="mensaje" name="mensaje" rows="3" placeholder="¿Algún detalle que debamos saber?"
+                                    class="w-full px-4 py-3.5 bg-white border border-warm-200 rounded-xl text-sm text-navy-900 placeholder-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-900/10 focus:border-navy-400 transition-all duration-300 resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="mt-6 w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-navy-900 text-white font-semibold rounded-xl hover:bg-navy-800 transition-all duration-300 hover:shadow-lg hover:shadow-navy-900/20 group">
+                            <i data-lucide="send" class="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                            Enviar Solicitud
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info de tienda (2 columnas) -->
+                <div class="lg:col-span-2 reveal space-y-8">
+
+                    <!-- Ubicación -->
+                    <div class="p-5 sm:p-6 bg-warm-50/50 rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-navy-900 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-medium text-navy-900 mb-2">Nuestra Ubicación</h4>
+                                <p class="text-sm text-navy-500 leading-[1.65]">
+                                    Avda. San Fernando esq. Mcal. López<br>
+                                    San Lorenzo, Central<br>
+                                    Paraguay
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Horarios -->
+                    <div class="p-5 sm:p-6 bg-warm-50/50 rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-navy-900 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-medium text-navy-900 mb-3">Horarios de Atención</h4>
+                                <div class="space-y-2.5 text-sm text-navy-500">
+                                    <div class="flex justify-between gap-6">
+                                        <span>Lunes a Viernes</span>
+                                        <span class="font-medium text-navy-700">08:00 – 18:00</span>
+                                    </div>
+                                    <div class="flex justify-between gap-6">
+                                        <span>Sábados</span>
+                                        <span class="font-medium text-navy-700">08:00 – 13:00</span>
+                                    </div>
+                                    <div class="flex justify-between gap-6">
+                                        <span>Domingos</span>
+                                        <span class="font-medium text-navy-400">Cerrado</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contacto directo -->
+                    <div class="p-5 sm:p-6 bg-warm-50/50 rounded-2xl border border-warm-200/70 hover:border-navy-100 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-navy-900 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-medium text-navy-900 mb-3">Contacto Directo</h4>
+                                <div class="space-y-3 text-sm">
+                                    <a href="tel:+595981000000" class="flex items-center gap-2 text-navy-500 hover:text-navy-800 transition-colors">
+                                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                        +595 981 000 000
+                                    </a>
+                                    <a href="mailto:info@opticasanfernando.com.py" class="flex items-center gap-2 text-navy-500 hover:text-navy-800 transition-colors">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                        info@opticasanfernando.com.py
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp CTA -->
+                    <a href="https://wa.me/595981000000?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta" target="_blank"
+                        class="flex items-center gap-4 p-4 sm:p-6 bg-emerald-50 rounded-2xl border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </div>
+                        <div>
+                            <span class="block font-display text-lg font-semibold text-emerald-800">Escribinos por WhatsApp</span>
+                            <span class="text-sm text-emerald-600">Respuesta inmediata · Agendá rápido</span>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-500 ml-auto transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+         Minimalista y elegante
+         ============================================================ -->
+    <footer class="bg-navy-950 text-navy-300 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+                            <i data-lucide="eye" class="w-5 h-5 text-gold-400"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="text-lg font-display font-semibold text-white">Óptica</span>
+                            <span class="block text-[10px] font-medium tracking-[0.25em] uppercase text-navy-400">San Fernando</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-navy-400 leading-relaxed max-w-xs">
+                        Tu visión, nuestro enfoque. Más de 15 años cuidando la salud visual de nuestros pacientes con tecnología y estilo.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-navy-300 mb-5">Navegación</h4>
+                    <div class="space-y-2.5">
+                        <a href="#inicio" class="block text-sm text-navy-400 hover:text-white transition-colors">Inicio</a>
+                        <a href="#servicios" class="block text-sm text-navy-400 hover:text-white transition-colors">Servicios</a>
+                        <a href="#catalogo" class="block text-sm text-navy-400 hover:text-white transition-colors">Catálogo</a>
+                        <a href="#contacto" class="block text-sm text-navy-400 hover:text-white transition-colors">Contacto</a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-navy-300 mb-5">Servicios</h4>
+                    <div class="space-y-2.5">
+                        <span class="block text-sm text-navy-400">Examen de la Vista</span>
+                        <span class="block text-sm text-navy-400">Lentes Graduados</span>
+                        <span class="block text-sm text-navy-400">Gafas de Sol</span>
+                        <span class="block text-sm text-navy-400">Contactología</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-navy-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-navy-500">&copy; 2026 Óptica San Fernando. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="Instagram">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="Facebook">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://wa.me/595981000000" target="_blank" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="WhatsApp">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         WHATSAPP FLOATING BUTTON
+         ============================================================ -->
+    <a href="https://wa.me/595981000000?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20más%20información" target="_blank"
+        class="wa-pulse fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 w-12 h-12 md:w-14 md:h-14 bg-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/25 hover:bg-emerald-600 hover:scale-110 transition-all duration-300"
+        aria-label="Contactar por WhatsApp">
+        <svg class="w-6 h-6 md:w-7 md:h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- ============================================================
+         JAVASCRIPT
+         Navegación, scroll reveal, y funcionalidades interactivas
+         ============================================================ -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ---- Mobile menu toggle ----
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // ---- Navbar background on scroll ----
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        // ---- Scroll reveal animation ----
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add stagger delay based on element index within parent
+                    const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+                    const index = Array.from(siblings).indexOf(entry.target);
+                    entry.target.style.transitionDelay = `${index * 100}ms`;
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ---- Form submission handler ----
+        const form = document.getElementById('appointment-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const servicio = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            // Build WhatsApp message
+            const servicioNames = {
+                examen: 'Examen de la Vista',
+                receta: 'Lentes Graduados',
+                sol: 'Gafas de Sol',
+                contacto: 'Lentes de Contacto',
+                otro: 'Otro'
+            };
+
+            let waMessage = `¡Hola! Me gustaría agendar una cita.%0A`;
+            waMessage += `*Nombre:* ${nombre}%0A`;
+            waMessage += `*Teléfono:* ${telefono}%0A`;
+            waMessage += `*Servicio:* ${servicioNames[servicio] || servicio}%0A`;
+            waMessage += `*Fecha preferida:* ${fecha}%0A`;
+            if (mensaje) waMessage += `*Mensaje:* ${mensaje}%0A`;
+
+            // Redirect to WhatsApp
+            window.open(`https://wa.me/595981000000?text=${waMessage}`, '_blank');
+
+            // Show success feedback
+            const btn = form.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i> ¡Solicitud Enviada!';
+                btn.classList.remove('bg-navy-900', 'hover:bg-navy-800');
+                btn.classList.add('bg-emerald-600');
+                lucide.createIcons();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.remove('bg-emerald-600');
+                    btn.classList.add('bg-navy-900', 'hover:bg-navy-800');
+                    lucide.createIcons();
+                    form.reset();
+                }, 3000);
+            }, 1500);
+        });
+
+        // ---- Set minimum date to today ----
+        const fechaInput = document.getElementById('fecha');
+        const today = new Date().toISOString().split('T')[0];
+        fechaInput.setAttribute('min', today);
+
+        // ---- Active nav link highlighting ----
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-navy-900');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-navy-900');
+                }
+            });
+        });
+
+        // ---- FAQ Accordion ----
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const faqItem = toggle.closest('.faq-item');
+                const content = faqItem.querySelector('.faq-content');
+                const icon = toggle.querySelector('.faq-icon');
+                const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        const otherContent = item.querySelector('.faq-content');
+                        const otherIcon = item.querySelector('.faq-icon');
+                        const otherToggle = item.querySelector('.faq-toggle');
+                        otherContent.style.maxHeight = '0';
+                        otherIcon.style.transform = 'rotate(0deg)';
+                        otherToggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Toggle current item
+                if (isOpen) {
+                    content.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                    toggle.setAttribute('aria-expanded', 'false');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(45deg)';
+                    toggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
